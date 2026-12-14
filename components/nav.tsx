@@ -63,7 +63,18 @@ export default function Nav({ onCommandPalette }: { onCommandPalette: () => void
     <nav ref={navRef} className="site-nav" aria-label="Main navigation">
       <div className="nav-inner">
         <a href="#home" className="nav-brand" onClick={() => setMobileOpen(false)}>
-          Aryan Raj<span className="t-accent">.</span>
+          <svg
+            width="51"
+            height="34"
+            viewBox="0 0 54 34"
+            fill="currentColor"
+            role="img"
+            aria-label="Aryan Raj"
+          >
+            <path d="M0 32 16 2h7l6 30h-7l-1-6H11l3-6h6L18 11 7 32Z" />
+            <path d="M27 2h15c14 0 13 17 3 20l8 10h-9L33 17h8c6 0 7-9 1-9H28Z" />
+            <circle cx="34" cy="29" r="3.3" fill="var(--accent-ink)" />
+          </svg>
         </a>
         <div className="desktop-nav">
           {navItems.map(item => (
@@ -79,6 +90,13 @@ export default function Nav({ onCommandPalette }: { onCommandPalette: () => void
         </div>
         <div className="nav-controls">
           <button
+            onClick={onCommandPalette}
+            className="nav-icon nav-search"
+            aria-label="Search portfolio (Command or Control K)"
+          >
+            <Search size={18} />
+          </button>
+          <button
             onClick={toggle}
             className="nav-icon"
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
@@ -91,6 +109,14 @@ export default function Nav({ onCommandPalette }: { onCommandPalette: () => void
               )}
             </span>
           </button>
+          <a
+            href={personalInfo.resumeUrl}
+            className="nav-resume"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Résumé <ArrowUpRight size={16} />
+          </a>
           <button
             ref={menuButton}
             className="nav-icon mobile-menu-toggle"

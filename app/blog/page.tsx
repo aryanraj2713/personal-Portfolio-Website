@@ -58,9 +58,14 @@ export default function BlogPage() {
                     <span>{article.readTime}</span>
                   </div>
                 </div>
-                <div className="collection-tags mt-2">
+                <div className="flex flex-wrap gap-1.5 mt-2">
                   {article.tags.map(tag => (
-                    <span key={tag}>{tag}</span>
+                    <span
+                      key={tag}
+                      className="text-[11px] t-faint border b-subtle rounded px-1.5 py-0.5"
+                    >
+                      {tag}
+                    </span>
                   ))}
                 </div>
               </a>

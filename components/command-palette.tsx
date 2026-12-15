@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
-import { openProject } from './project-navigation'
 import { personalInfo, projects, blogArticles } from '@/lib/data'
 
 interface CommandItem {
@@ -21,11 +20,19 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const inputRef = useRef<HTMLInputElement>(null)
 
   const scrollTo = useCallback(
-    (id: string, projectIndex?: number) => {
+    (id: string) => {
       onClose()
       setTimeout(() => {
-        if (projectIndex !== undefined) openProject(projectIndex)
-        else document.getElementById(id)?.scrollIntoView()
+        const el = document.getElementById(id)
+        if (el) {
+          const section = el.closest('section') || el.parentElement
+          if (section) {
+            section.style.opacity = '1'
+            section.style.transform = 'none'
+          }
+          const top = el.offsetTop - 72
+          window.scrollTo({ top, behavior: 'smooth' })
+        }
       }, 50)
     },
     [onClose]
@@ -41,10 +48,10 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
       { group: 'Navigation', label: 'Writing', action: () => scrollTo('writing') },
       { group: 'Navigation', label: 'Engineering', action: () => scrollTo('engineering') },
       { group: 'Navigation', label: 'Contact', action: () => scrollTo('contact') },
-      ...projects.map((p, i) => ({
+      ...projects.map(p => ({
         group: 'Projects',
         label: p.name,
-        action: () => scrollTo('projects', i),
+        action: () => scrollTo('projects'),
       })),
       ...blogArticles.map(a => ({
         group: 'Writing',

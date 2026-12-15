@@ -33,7 +33,6 @@ export interface Project {
   name: string
   description: string
   stack: string[]
-  stages: [string, string][]
   bullets: string[]
   awards?: string[]
   github?: string
@@ -83,9 +82,9 @@ export interface BlogArticle {
 
 export const personalInfo: PersonalInfo = {
   name: 'Aryan Raj',
-  title: 'ML & Backend Engineer',
+  title: 'Software Engineer (AI/ML) at ValueLabs',
   subtitle:
-    'I build AI agents, computer vision systems, and the backend infrastructure that runs them in production.',
+    'Building deep learning solutions, generative AI products, and data infrastructure at scale.',
   email: 'aryanraj2713@gmail.com',
   phone: '+91 8287276911',
   location: 'Hyderabad, India',
@@ -128,7 +127,7 @@ export const experience: Experience[] = [
     period: 'Dec 2025 - Present',
     type: 'job',
     bullets: [
-      "Architecting and delivering enterprise-scale generative AI solutions, including ValueLabs' flagship AiDE Conversational Insights, using advanced multi-agent architectures to generate scalable insights and support enterprise deployments.",
+      'Architecting and delivering enterprise-scale generative AI solutions, including ValueLabs\' flagship AiDE Conversational Insights, using advanced multi-agent architectures to generate scalable insights and support enterprise deployments.',
       'Designing and implementing modern data platforms—including data warehouses, lakehouse architectures, and schema-level migration strategies—to enable scalable analytics and organization-wide KPI reporting.',
       'Building and integrating internal AI-powered productivity tools, including a company-wide intelligent search platform, to streamline developer workflows, accelerate knowledge discovery, and reduce software licensing costs by 50%.',
     ],
@@ -192,20 +191,6 @@ export const projects: Project[] = [
     name: 'PaperPilot',
     description:
       'AI-powered research assistant for semantic search and summarization of academic papers',
-    stages: [
-      [
-        'Papers',
-        'The Flask backend extracts metadata and analyzes citations across more than 500 academic papers.',
-      ],
-      [
-        'Retrieval',
-        'Jina AI embeddings and a Pinecone vector index find papers by meaning, even when the search terms differ.',
-      ],
-      [
-        'Summary',
-        'The retrieval pipeline supplies relevant papers as context for the generated summary.',
-      ],
-    ],
     stack: ['Next.js', 'TailwindCSS', 'Python', 'Flask', 'Pinecone', 'Jina AI', 'LangChain'],
     bullets: [
       'Built a full-stack AI-powered research assistant platform for semantic search and summarization of academic papers with high precision retrieval.',
@@ -216,14 +201,6 @@ export const projects: Project[] = [
   {
     name: 'Open-KYC',
     description: 'AI-based KYC portal with facial authentication, OCR, and liveness detection',
-    stages: [
-      ['ID card', 'Tesseract reads the printed details on Aadhaar and PAN cards.'],
-      ['Liveness', 'WebRTC streams live video for the liveness check.'],
-      [
-        'Face match',
-        'OpenCV and TensorFlow support facial authentication in the identity verification workflow.',
-      ],
-    ],
     stack: ['Next.js', 'OpenCV', 'TensorFlow', 'Tesseract', 'ShadCN', 'WebRTC'],
     bullets: [
       'Built an AI-based KYC portal with features like facial authentication, Aadhaar/PAN card OCR, and liveness detection via video stream.',
@@ -234,17 +211,6 @@ export const projects: Project[] = [
   {
     name: 'Educative.AI',
     description: 'Student assistance tool integrating OCR and fine-tuned LLMs',
-    stages: [
-      ['Notes', 'OCR turns handwritten notes and blackboard photos into text.'],
-      [
-        'Language',
-        'More than ten fine-tuned open-source language models process the notes and summarize material.',
-      ],
-      [
-        'Practice',
-        'Students can generate multiple-choice questions and ask follow-up questions by voice.',
-      ],
-    ],
     stack: ['Python', 'FastAPI', 'React.js', 'TailwindCSS', 'LLMs', 'TensorFlow'],
     bullets: [
       'Developed a student assistance tool integrating OCR and 10+ fine-tuned open-source LLMs to process handwritten and blackboard notes.',
@@ -256,17 +222,6 @@ export const projects: Project[] = [
   {
     name: 'AI-RoadGuard',
     description: 'CNN-based accident detection system with real-time alerting',
-    stages: [
-      ['Road scene', 'The detection system takes visual input from road scenes.'],
-      [
-        'Detection',
-        'A convolutional neural network detects accidents with over 90% accuracy and 50% fewer false alerts than existing solutions.',
-      ],
-      [
-        'Alert',
-        'A Flask backend sends real-time alerts to a React dashboard for emergency services.',
-      ],
-    ],
     stack: ['React.js', 'CNN', 'Flask', 'Python', 'TensorFlow'],
     bullets: [
       'Engineered a CNN-based accident detection system achieving over 90% accuracy with 50% fewer false alerts than existing solutions.',
@@ -277,17 +232,6 @@ export const projects: Project[] = [
   {
     name: 'OneMed',
     description: 'AI-powered EHR platform with LLM summarization and voice-to-text',
-    stages: [
-      ['Consultation', 'Voice-to-text captures the conversation during a consultation.'],
-      [
-        'Summary',
-        'Language models condense the consultation into a summary for the patient record.',
-      ],
-      [
-        'Records',
-        'Pinecone supports record search. A React Native app syncs emergency information and patient conditions in real time.',
-      ],
-    ],
     stack: ['Python', 'Next.js', 'JavaScript', 'LLMs', 'Pinecone', 'MongoDB', 'AWS'],
     bullets: [
       'Built a full-stack AI-powered EHR platform for hospitals, integrating LLM-based summarization and voice-to-text consultations.',

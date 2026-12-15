@@ -475,7 +475,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* PWA Support */}
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#366afa" />
+        <meta name="theme-color" content="#10b981" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="Aryan Raj" />
@@ -510,6 +510,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* AI Visibility - LLMs.txt */}
         <link rel="llms.txt" href="/llms.txt" />
 
+        {/* Preconnect to font origin for faster LCP */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+
+        {/* DNS prefetch for external links users might click */}
+        <link rel="dns-prefetch" href="//www.linkedin.com" />
+        <link rel="dns-prefetch" href="//github.com" />
+        <link rel="dns-prefetch" href="//cal.com" />
+
+        {/* Prefetch resume */}
+        <link rel="prefetch" href="/Aryan_Raj.pdf" as="document" />
+
         {/* Prevent flash of wrong theme */}
         <script
           dangerouslySetInnerHTML={{
@@ -518,7 +530,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <style
           dangerouslySetInnerHTML={{
-            __html: `body{margin:0;padding:0;-webkit-font-smoothing:antialiased}.dark body{background:#070a12;color:#fafafa}.light body{background:#f8f8f8;color:#1a1a1a}`,
+            __html: `body{margin:0;padding:0;-webkit-font-smoothing:antialiased}.dark body{background:#0a0a0b;color:#fafafa}.light body{background:#f8f8f8;color:#1a1a1a}`,
           }}
         />
 

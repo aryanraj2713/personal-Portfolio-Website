@@ -13,18 +13,18 @@ import Footer from '@/components/sections/footer'
 export default function Home() {
   return (
     <HomeShell>
-      <main className="max-w-[1248px] mx-auto px-6 pt-14">
+      <main className="max-w-[1120px] mx-auto px-6 pt-14">
         <Hero />
         <About />
+        <Meeting />
         <Work />
+        <Education />
         <Projects />
         <Writing />
         <Engineering />
-        <Education />
-        <Meeting />
         <Contact />
       </main>
-      <div className="max-w-[1248px] mx-auto px-6">
+      <div className="max-w-[1120px] mx-auto px-6">
         <Footer />
       </div>
     </HomeShell>

@@ -3,13 +3,11 @@
 import { useState } from 'react'
 import { ArrowUpRight, ChevronDown, ChevronRight, Trophy } from 'lucide-react'
 import FadeIn from '@/components/fade-in'
-import ProjectFlow from '../project-flow'
 import { projects } from '@/lib/data'
 
 export default function Projects() {
   const [selected, setSelected] = useState(0)
-  const [expanded, setExpanded] = useState(true)
-  const mobileSelected = expanded ? selected : null
+  const [mobileSelected, setMobileSelected] = useState<number | null>(0)
   const project = projects[selected]
 
   return (
@@ -24,10 +22,7 @@ export default function Projects() {
             {projects.map((p, i) => (
               <button
                 key={p.name}
-                onClick={() => {
-                  setSelected(i)
-                  setExpanded(true)
-                }}
+                onClick={() => setSelected(i)}
                 className="collection-option"
                 aria-pressed={selected === i}
                 aria-controls="project-detail"
@@ -58,10 +53,7 @@ export default function Projects() {
             <div key={p.name} className="mobile-project" data-open={mobileSelected === i}>
               <button
                 className="mobile-project-toggle"
-                onClick={() => {
-                  setExpanded(mobileSelected !== i)
-                  setSelected(i)
-                }}
+                onClick={() => setMobileSelected(mobileSelected === i ? null : i)}
                 aria-expanded={mobileSelected === i}
                 aria-controls={`mobile-project-${i}`}
               >
@@ -76,7 +68,7 @@ export default function Projects() {
                 hidden={mobileSelected !== i}
                 className="mobile-project-detail"
               >
-                {mobileSelected === i && <ProjectDetails project={p} />}
+                <ProjectDetails project={p} />
               </div>
             </div>
           ))}
@@ -97,12 +89,16 @@ export default function Projects() {
 function ProjectDetails({ project }: { project: (typeof projects)[number] }) {
   return (
     <>
-      <ProjectFlow stages={project.stages} />
       <div className="collection-tags" aria-label="Technologies">
         {project.stack.map(t => (
           <span key={t}>{t}</span>
         ))}
       </div>
+      <ul className="project-points">
+        {project.bullets.map(b => (
+          <li key={b}>{b}</li>
+        ))}
+      </ul>
       {project.awards?.map(award => (
         <div key={award} className="project-award">
           <Trophy size={17} aria-hidden="true" />

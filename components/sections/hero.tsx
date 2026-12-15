@@ -1,71 +1,64 @@
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, MapPin } from 'lucide-react'
-import { personalInfo, experience } from '@/lib/data'
-import Sculpture from '../sculpture'
+'use client'
+
+import Image from 'next/image'
+import { ArrowDownRight, ArrowUpRight, FileText, Mail } from 'lucide-react'
+import FadeIn from '@/components/fade-in'
+import { personalInfo } from '@/lib/data'
 
 export default function Hero() {
   return (
-    <section id="home" className="intro">
-      <div className="hero-copy">
-        <h1>
-          {personalInfo.name.split(' ')[0]}{' '}
-          <em>{personalInfo.name.split(' ').slice(1).join(' ')}</em>
-        </h1>
-        <p className="intro-role">{personalInfo.title}</p>
-        <p className="intro-description">{personalInfo.subtitle}</p>
-        <div className="intro-actions">
-          <a href="#projects" className="hero-button hero-button-primary">
-            View projects <ArrowDown size={17} />
-          </a>
-          <a href="#contact" className="hero-button hero-button-secondary">
-            Let’s talk <ArrowUpRight size={18} />
-          </a>
-        </div>
-        <div className="profiles">
-          {personalInfo.socials.map(({ label, url }) => (
+    <FadeIn as="section" className="hero-section">
+      <div id="home" className="hero-layout">
+        <div className="hero-copy">
+          <h1 className="hero-name">
+            {personalInfo.name}
+            <span className="t-accent">.</span>
+          </h1>
+          <p className="hero-role">{personalInfo.title}</p>
+          <p className="hero-description">{personalInfo.subtitle}</p>
+          <div className="hero-actions">
+            <a href="#projects" className="hero-button hero-button-primary">
+              Explore projects <ArrowDownRight size={18} aria-hidden="true" />
+            </a>
             <a
-              key={label}
-              href={url}
+              href={personalInfo.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={label}
-              title={label}
+              className="hero-button hero-button-secondary"
             >
-              {label === 'GitHub' ? (
-                <Github />
-              ) : label === 'LinkedIn' ? (
-                <Linkedin />
-              ) : label === 'X' ? (
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M2 2h6l5.2 7 6-7H22l-7.6 8.7L22.5 22h-6.1l-5.7-7.8L4 22H1.3l8.2-9.5zm3.6 1.8 11.7 16.4H19L7.2 3.8z" />
-                </svg>
-              ) : (
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <ellipse cx="7" cy="12" rx="7" ry="7" />
-                  <ellipse cx="18" cy="12" rx="3" ry="6.6" />
-                  <ellipse cx="23" cy="12" rx="1" ry="6" />
-                </svg>
-              )}
+              <FileText size={18} aria-hidden="true" /> View resume
             </a>
-          ))}
-          <a
-            href={`mailto:${personalInfo.email}`}
-            aria-label="Email Aryan"
-            title={personalInfo.email}
-          >
-            <Mail />
-          </a>
+          </div>
+        </div>
+        <div className="hero-portrait">
+          <div className="hero-photo-frame">
+            <Image
+              src="/aryan_image.jpeg"
+              alt={personalInfo.name}
+              width={240}
+              height={280}
+              sizes="(max-width: 767px) 80px, 240px"
+              priority
+              className="hero-photo"
+            />
+          </div>
+          <p className="hero-location">{personalInfo.location}</p>
         </div>
       </div>
-      <Sculpture />
-      <div className="intro-foot">
-        <a href="#work">
-          Currently at {experience[0].company} <ArrowDown size={15} />
+      <div className="hero-links">
+        <a href={`mailto:${personalInfo.email}`} className="hero-email">
+          <Mail size={16} aria-hidden="true" />
+          {personalInfo.email}
         </a>
-        <span>
-          <MapPin size={15} />
-          {personalInfo.location}
-        </span>
+        <div className="hero-socials" aria-label="Social profiles">
+          {personalInfo.socials.map(s => (
+            <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer">
+              {s.label}
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
       </div>
-    </section>
+    </FadeIn>
   )
 }

@@ -5,6 +5,7 @@ import { useState, useEffect, useCallback } from 'react'
 import Nav from '@/components/nav'
 
 const CommandPalette = dynamic(() => import('@/components/command-palette'), { ssr: false })
+const SectionIndicator = dynamic(() => import('@/components/section-indicator'), { ssr: false })
 const CopyEffect = dynamic(() => import('@/components/copy-effect'), { ssr: false })
 
 export default function HomeShell({ children }: { children: React.ReactNode }) {
@@ -28,7 +29,8 @@ export default function HomeShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Nav onCommandPalette={() => setCommandOpen(true)} />
-      {commandOpen && <CommandPalette open onClose={() => setCommandOpen(false)} />}
+      <CommandPalette open={commandOpen} onClose={() => setCommandOpen(false)} />
+      <SectionIndicator />
       <CopyEffect />
       {children}
     </>

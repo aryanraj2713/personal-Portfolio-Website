@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { MessageSquare, Send } from 'lucide-react'
 import FadeIn from '@/components/fade-in'
 import { personalInfo } from '@/lib/data'
@@ -10,6 +11,7 @@ export default function Contact() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
+  const reduceMotion = useReducedMotion()
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -70,56 +72,66 @@ export default function Contact() {
             {showForm ? 'Close form' : 'Send a message'}
           </button>
 
-          {showForm && (
-            <div className="overflow-hidden -mx-1 px-1 pb-1">
-              <form id="contact-form" className="contact-form" onSubmit={handleSubmit}>
-                <div className="contact-form-row">
+          <AnimatePresence initial={false}>
+            {showForm && (
+              <motion.div
+                initial={reduceMotion ? undefined : { height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={
+                  reduceMotion ? { duration: 0 } : { duration: 0.25, ease: [0.23, 1, 0.32, 1] }
+                }
+                className="overflow-hidden -mx-1 px-1 pb-1"
+              >
+                <form id="contact-form" className="contact-form" onSubmit={handleSubmit}>
+                  <div className="contact-form-row">
+                    <label className="contact-field">
+                      Name
+                      <input
+                        type="text"
+                        name="name"
+                        autoComplete="name"
+                        required
+                        value={name}
+                        onChange={e => setName(e.target.value)}
+                      />
+                    </label>
+                    <label className="contact-field">
+                      Email (optional)
+                      <input
+                        type="email"
+                        name="email"
+                        autoComplete="email"
+                        value={email}
+                        onChange={e => setEmail(e.target.value)}
+                      />
+                    </label>
+                  </div>
                   <label className="contact-field">
-                    Name
-                    <input
-                      type="text"
-                      name="name"
-                      autoComplete="name"
+                    Message
+                    <textarea
+                      name="message"
                       required
-                      value={name}
-                      onChange={e => setName(e.target.value)}
+                      rows={5}
+                      value={message}
+                      onChange={e => setMessage(e.target.value)}
                     />
                   </label>
-                  <label className="contact-field">
-                    Email (optional)
-                    <input
-                      type="email"
-                      name="email"
-                      autoComplete="email"
-                      value={email}
-                      onChange={e => setEmail(e.target.value)}
-                    />
-                  </label>
-                </div>
-                <label className="contact-field">
-                  Message
-                  <textarea
-                    name="message"
-                    required
-                    rows={5}
-                    value={message}
-                    onChange={e => setMessage(e.target.value)}
-                  />
-                </label>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <button
-                    type="submit"
-                    disabled={!name.trim() || !message.trim()}
-                    className="hero-button hero-button-primary"
-                  >
-                    <Send size={16} aria-hidden="true" />
-                    Send via email client
-                  </button>
-                  <p className="contact-form-note">Opens your email app with this message.</p>
-                </div>
-              </form>
-            </div>
-          )}
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <button
+                      type="submit"
+                      disabled={!name.trim() || !message.trim()}
+                      className="hero-button hero-button-primary"
+                    >
+                      <Send size={16} aria-hidden="true" />
+                      Send via email client
+                    </button>
+                    <p className="contact-form-note">Opens your email app with this message.</p>
+                  </div>
+                </form>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </FadeIn>
